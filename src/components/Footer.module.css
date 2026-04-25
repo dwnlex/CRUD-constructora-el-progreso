@@ -1,0 +1,49 @@
+.footer {
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-8);
+  margin-top: var(--space-20);
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.copy {
+  font-size: var(--text-sm);
+  opacity: 0.8;
+  max-width: none;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-style: normal;
+  font-size: var(--text-sm);
+  opacity: 0.8;
+  flex-wrap: wrap;
+}
+
+.contact a {
+  color: var(--color-accent);
+  transition: opacity var(--transition);
+}
+
+.contact a:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .contact {
+    justify-content: center;
+  }
+}

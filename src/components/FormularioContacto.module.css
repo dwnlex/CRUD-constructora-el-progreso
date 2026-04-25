@@ -1,0 +1,153 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 680px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.group label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+[data-theme='dark'] .group label {
+  color: var(--color-text);
+}
+
+.required {
+  color: var(--color-error);
+  margin-left: var(--space-1);
+}
+
+.group input,
+.group textarea,
+.group select {
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.group input:focus,
+.group textarea:focus,
+.group select:focus {
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-teal) 20%, transparent);
+  outline: none;
+}
+
+.group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+
+/* Botón principal */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-8);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  width: fit-content;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 143, 0, 0.4);
+}
+
+.btnPrimary:active {
+  transform: translateY(0);
+}
+
+/* Botón secundario */
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-6);
+  border: 2px solid var(--color-teal);
+  color: var(--color-teal);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+  background: transparent;
+}
+
+.btnSecondary:hover {
+  background-color: var(--color-teal);
+  color: var(--color-text-inverse);
+}
+
+/* Estado de éxito */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  text-align: center;
+  color: var(--color-success);
+}
+
+.success h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.success p {
+  color: var(--color-text-muted);
+  max-width: 40ch;
+}
+
+/* Caja de error */
+.errorBox {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  border-left: 4px solid var(--color-error);
+}
+
+@media (max-width: 580px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .btnPrimary {
+    width: 100%;
+  }
+}
